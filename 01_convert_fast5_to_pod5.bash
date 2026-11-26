@@ -4,10 +4,10 @@
 
 # script to convert fast5 files to pod5 format
 
-
-
-
 # setup env
+conda activate tmux
+tmux new -t pod5
+srun --partition defq --cpus-per-task 2 --mem 10g --time 24:00:00 --pty bash
 source $HOME/.bash_profile
 conda activate pod5
 
