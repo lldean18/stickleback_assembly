@@ -13,8 +13,8 @@
 #SBATCH --mem=256g
 #SBATCH --time=00:30:00
 #SBATCH --output=/gpfs01/home/mbzlld/code_and_scripts/slurm_out_scripts/slurm-%x-%j.out
-#SBATCH --array=1-2
 
+# --array=1-2
 #--partition=ampereq
 #--cpus-per-task=40
 #--time=167:00:00
@@ -22,7 +22,8 @@
 # setup env
 module load cuda-12.2.2
 
-INDIVIDUAL=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ~/code_and_scripts/config_files/stickleback_basecalling_array_config.txt)
+#INDIVIDUAL=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ~/code_and_scripts/config_files/stickleback_basecalling_array_config.txt)
+INDIVIDUAL=scad
 
 [[ "$INDIVIDUAL" == "scad" ]] && BARCODE="barcode75"
 [[ "$INDIVIDUAL" == "duin" ]] && BARCODE="barcode87"
