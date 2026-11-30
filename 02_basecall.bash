@@ -35,6 +35,7 @@ mkdir -p $OUTDIR
 # print info
 echo "SUP basecalling for $INDIVIDUAL with the barcode $BARCODE..."
 
+PATH=~/software_bin/dorado-0.9.6-linux-x64/bin:$PATH
 
 # basecall the simplex reads
 ~/software_bin/dorado-0.9.6-linux-x64/bin/dorado basecaller \
