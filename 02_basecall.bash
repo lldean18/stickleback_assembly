@@ -30,8 +30,7 @@ module load cuda-12.2.2
 export LD_LIBRARY_PATH=/gpfs01/home/mbzlld/software_bin/dorado-0.9.6-linux-x64/lib:$LD_LIBRARY_PATH
 
 
-#INDIVIDUAL=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ~/code_and_scripts/config_files/stickleback_basecalling_array_config.txt)
-INDIVIDUAL=scad
+INDIVIDUAL=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ~/code_and_scripts/config_files/stickleback_basecalling_array_config.txt)
 
 [[ "$INDIVIDUAL" == "scad" ]] && BARCODE="barcode75"
 [[ "$INDIVIDUAL" == "duin" ]] && BARCODE="barcode87"
