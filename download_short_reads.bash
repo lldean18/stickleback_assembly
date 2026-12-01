@@ -15,13 +15,35 @@
 # setup env
 module load rclone-uon/1.65.2
 
-# copy the directory with rclone
+#MacCollLab1:Laura_Dean/HPC_data_backup/Long_read_data/hicovinds_fqs /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs
+#MacCollLab1:Laura_Dean/HPC_data_backup/Long_read_data/hicovinds_fqs /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs
+
+# copy the files with rclone
 rclone --transfers 4 --checkers 4 --bwlimit 200M --onedrive-chunk-size 50M --copy-links --checksum copy \
-MacCollLab1:Laura_Dean/HPC_data_backup/Long_read_data/hicovinds_fqs /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs
+MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs/Uist22617_R1.fastq.gz /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/ -v
+
+rclone --transfers 4 --checkers 4 --bwlimit 200M --onedrive-chunk-size 50M --copy-links --checksum copy \
+MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs/Uist22617_R2.fastq.gz /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/ -v
+
+rclone --transfers 4 --checkers 4 --bwlimit 200M --onedrive-chunk-size 50M --copy-links --checksum copy \
+MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs/Uist22703_R1.fastq.gz /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/ -v
+
+rclone --transfers 4 --checkers 4 --bwlimit 200M --onedrive-chunk-size 50M --copy-links --checksum copy \
+MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs/Uist22703_R2.fastq.gz /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/ -v
+
 
 # Check the directory has copied successfully
 rclone check --one-way \
-MacCollLab1:Laura_Dean/HPC_data_backup/Long_read_data/hicovinds_fqs /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs
+MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs/Uist22617_R1.fastq.gz /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/Uist22617_R1.fastq.gz
+
+rclone check --one-way \
+MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs/Uist22617_R2.fastq.gz /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/Uist22617_R2.fastq.gz
+
+rclone check --one-way \
+MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs/Uist22703_R1.fastq.gz /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/Uist22703_R1.fastq.gz
+
+rclone check --one-way \
+MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs/Uist22703_R2.fastq.gz /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/Uist22703_R2.fastq.gz
 
 # unload module
 module unload rclone-uon/1.65.2
