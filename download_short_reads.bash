@@ -15,10 +15,12 @@
 # setup env
 module load rclone-uon/1.65.2
 
+# downloaded the files we used previously but then realised we have much higher coverage individuals now
+# from the BigData sequencing so downloaded Uist22617 for for DUIM and Uist22703 for SCAD to use instead
 #MacCollLab1:Laura_Dean/HPC_data_backup/Long_read_data/hicovinds_fqs /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs
 #MacCollLab1:Laura_Dean/HPC_data_backup/Long_read_data/hicovinds_fqs /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs
 
-# copy the files with rclone
+# copy the individual files with rclone
 rclone --transfers 4 --checkers 4 --bwlimit 200M --onedrive-chunk-size 50M --copy-links --checksum copy \
 MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs/Uist22617_R1.fastq.gz /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/ -v
 
@@ -32,18 +34,9 @@ rclone --transfers 4 --checkers 4 --bwlimit 200M --onedrive-chunk-size 50M --cop
 MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs/Uist22703_R2.fastq.gz /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/ -v
 
 
-# Check the directory has copied successfully
+# Check the four files copied successfully
 rclone check --one-way \
-MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs/Uist22617_R1.fastq.gz /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/Uist22617_R1.fastq.gz
-
-rclone check --one-way \
-MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs/Uist22617_R2.fastq.gz /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/Uist22617_R2.fastq.gz
-
-rclone check --one-way \
-MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs/Uist22703_R1.fastq.gz /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/Uist22703_R1.fastq.gz
-
-rclone check --one-way \
-MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs/Uist22703_R2.fastq.gz /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/Uist22703_R2.fastq.gz
+MacCollLab2:HPC_data_backup/bigdata/trimmed_fqs /gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs
 
 # unload module
 module unload rclone-uon/1.65.2
