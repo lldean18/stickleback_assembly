@@ -35,17 +35,17 @@ cd $OUTDIR
 minimap2 \
     -ax sr \
     -t 32 \
-    $ASSEMBLY $READS_FWD $READS_REV > $(basename ${READS_FWD%.*.*})_map_$INDIVIDUAL.sam 
+    $ASSEMBLY $READS_FWD $READS_REV > $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.sam 
 
 # sort the sam file and convert to bam format
 samtools sort \
     --threads 32 \
     --output-fmt BAM \
-    -o $(basename ${READS_FWD%.*.*})_map_$INDIVIDUAL.bam $(basename ${READS_FWD%.*.*})_map_$INDIVIDUAL.sam
+    -o $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.bam $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.sam
 
 # index the bam
-samtools index $(basename ${READS_FWD%.*.*})_map_$INDIVIDUAL.bam
+samtools index $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.bam
 
 # remove sam file
-rm $(basename ${READS_FWD%.*.*})_map_$INDIVIDUAL.sam
+rm $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.sam
 
