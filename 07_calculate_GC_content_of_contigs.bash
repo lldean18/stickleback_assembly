@@ -9,10 +9,9 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=15g
+#SBATCH --mem=10g
 #SBATCH --time=4:00:00
 #SBATCH --output=/gpfs01/home/mbzlld/code_and_scripts/slurm_out_scripts/slurm-%x-%j.out
-
 
 # setup env
 source $HOME/.bash_profile
@@ -22,7 +21,8 @@ OUTDIR=/gpfs01/home/mbzlld/data/stickleback/assemblies/filtering_info
 mkdir -p $OUTDIR
 cd $OUTDIR
 
-ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/scad_1_first/assembly.fasta
+#ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/scad_1/assembly.fasta
+ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/duin_1/assembly.fasta
 
 
 # calculate the GC content of each contig
