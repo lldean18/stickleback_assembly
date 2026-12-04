@@ -4,13 +4,13 @@
 
 # script for assembling a genome with flye
 
-#SBATCH --partition=hmemq
+#SBATCH --partition=defq
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=96
-#SBATCH --mem=1495g
-#SBATCH --time=168:00:00
-#SBATCH --job-name=stickleback_flye_assembly
+#SBATCH --mem=361g
+#SBATCH --time=24:00:00
+#SBATCH --job-name=stickleback_flye_assembly2
 #SBATCH --output=/gpfs01/home/mbzlld/code_and_scripts/slurm_out_scripts/slurm-%x-%j.out
 #SBATCH --array=1-2
 
@@ -21,7 +21,9 @@ conda activate flye2.9.6
 
 INDIVIDUAL=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ~/code_and_scripts/config_files/stickleback_basecalling_array_config.txt)
 
-ATTEMPT=1
+# attempt 1 was run with the --nano-hq read input flag
+# attempt 2 was run with the --nano-raw read input flag and the added flag --genome-size 460m
+ATTEMPT=2
 READS=~/data/stickleback/assemblies/basecalls/${INDIVIDUAL}_SUP.fastq.gz
 OUTDIR=~/data/stickleback/assemblies/flye/${INDIVIDUAL}_$ATTEMPT
 
@@ -32,10 +34,11 @@ cd $OUTDIR
 
 # assemble your genome from fastq files (using all pass and fail reads)
 flye \
---threads 96 \
+--threads $SLURM_CPUS_PER_TASK \
 --iterations 5 \
+--genome-size 460m \
 -o $OUTDIR \
---nano-hq $READS
+--nano-raw $READS
 
 # deactivate the conda environment
 conda deactivate
