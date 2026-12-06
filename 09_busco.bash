@@ -25,7 +25,7 @@ mkdir -p $OUTDIR
 cd $OUTDIR
 
 INDIVIDUAL=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ~/code_and_scripts/config_files/stickleback_basecalling_array_config.txt)
-ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/$INDIVIDUAL/assembly.fasta
+ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/${INDIVIDUAL}_1/assembly.fasta
 LINEAGE_DATASET=actinopterygii_odb12.2
 
 # run busco
