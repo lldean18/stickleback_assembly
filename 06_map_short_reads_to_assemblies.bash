@@ -8,9 +8,9 @@
 #SBATCH --partition=defq
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=34
-#SBATCH --mem=50g
-#SBATCH --time=48:00:00
+#SBATCH --cpus-per-task=64
+#SBATCH --mem=200g
+#SBATCH --time=160:00:00
 #SBATCH --output=/gpfs01/home/mbzlld/code_and_scripts/slurm_out_scripts/slurm-%x-%j.out
 #SBATCH --array=1-2
 
@@ -34,18 +34,20 @@ cd $OUTDIR
 # map reads to assembly
 minimap2 \
     -ax sr \
-    -t 32 \
+    -t $SLURM_CPUS_PER_TASK \
     $ASSEMBLY $READS_FWD $READS_REV > $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.sam 
 
 # sort the sam file and convert to bam format
 samtools sort \
-    --threads 32 \
+    --threads $SLURM_CPUS_PER_TASK \
     --output-fmt BAM \
     -o $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.bam $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.sam
 
 # index the bam
-samtools index $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.bam
+samtools index \
+--threads $SLURM_CPUS_PER_TASK \
+$(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.bam
 
 # remove sam file
-rm $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.sam
+#rm $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.sam
 
