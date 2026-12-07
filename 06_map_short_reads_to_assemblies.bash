@@ -25,7 +25,8 @@ INDIVIDUAL=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ~/code_and_scripts/config_files/st
 [[ "$INDIVIDUAL" == "duin" ]] && READS_FWD="/gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/Uist22617_R1.fastq.gz"
 [[ "$INDIVIDUAL" == "duin" ]] && READS_REV="/gpfs01/home/mbzlld/data/stickleback/assemblies/hicovinds_fqs/Uist22617_R2.fastq.gz"
 
-ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/${INDIVIDUAL}_1/assembly.fasta
+ATTEMPT=2
+ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/${INDIVIDUAL}_$ATTEMPT/assembly.fasta
 OUTDIR=/gpfs01/home/mbzlld/data/stickleback/assemblies/short_read_mapping
 
 mkdir -p $OUTDIR
@@ -35,19 +36,19 @@ cd $OUTDIR
 minimap2 \
     -ax sr \
     -t $SLURM_CPUS_PER_TASK \
-    $ASSEMBLY $READS_FWD $READS_REV > $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.sam 
+    $ASSEMBLY $READS_FWD $READS_REV > $(basename ${READS_FWD%_*})_map_$(basename ${ASSEMBLY%.*})_${INDIVIDUAL}_${ATTEMPT}.sam 
 
 # sort the sam file and convert to bam format
 samtools sort \
     --threads $SLURM_CPUS_PER_TASK \
     --output-fmt BAM \
-    -o $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.bam $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.sam
+    -o $(basename ${READS_FWD%_*})_map_$(basename ${ASSEMBLY%.*})_${INDIVIDUAL}_${ATTEMPT}.bam $(basename ${READS_FWD%_*})_map_$(basename ${ASSEMBLY%.*})_${INDIVIDUAL}_${ATTEMPT}.sam
 
 # index the bam
 samtools index \
---threads $SLURM_CPUS_PER_TASK \
-$(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.bam
+    --threads $SLURM_CPUS_PER_TASK \
+    $(basename ${READS_FWD%_*})_map_$(basename ${ASSEMBLY%.*})_${INDIVIDUAL}_${ATTEMPT}.bam
 
 # remove sam file
-#rm $(basename ${READS_FWD%.*.*})_map_$(basename ${ASSEMBLY%.*})_$INDIVIDUAL.sam
+rm $(basename ${READS_FWD%_*})_map_$(basename ${ASSEMBLY%.*})_${INDIVIDUAL}_${ATTEMPT}.sam
 
