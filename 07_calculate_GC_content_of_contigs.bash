@@ -22,7 +22,8 @@ mkdir -p $OUTDIR
 cd $OUTDIR
 
 #ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/scad_1/assembly.fasta
-ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/duin_1/assembly.fasta
+#ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/duin_1/assembly.fasta
+ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/scad_2/assembly.fasta
 
 
 # calculate the GC content of each contig
