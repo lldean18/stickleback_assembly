@@ -19,7 +19,8 @@ source $HOME/.bash_profile
 conda activate samtools1.24
 
 #INDIVIDUAL=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ~/code_and_scripts/config_files/stickleback_basecalling_array_config.txt)
-INDIVIDUAL=scad
+#INDIVIDUAL=scad
+INDIVIDUAL=duin
 ATTEMPT=2
 
 [[ "$INDIVIDUAL" == "scad" ]] && SHORT_READS="Uist22703"
