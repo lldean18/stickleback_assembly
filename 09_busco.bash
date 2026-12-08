@@ -8,7 +8,7 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
-#SBATCH --mem=80g
+#SBATCH --mem=30g
 #SBATCH --time=12:00:00
 #SBATCH --job-name=busco
 #SBATCH --output=/gpfs01/home/mbzlld/code_and_scripts/slurm_out_scripts/slurm-%x-%j.out
@@ -25,7 +25,9 @@ mkdir -p $OUTDIR
 cd $OUTDIR
 
 INDIVIDUAL=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ~/code_and_scripts/config_files/stickleback_basecalling_array_config.txt)
-ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/${INDIVIDUAL}_1/assembly.fasta
+ATTEMPT=2
+#ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/${INDIVIDUAL}_${ATTEMPT}/assembly.fasta
+ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/${INDIVIDUAL}_${ATTEMPT}/assembly.fasta
 LINEAGE_DATASET=actinopterygii_odb12.2
 
 # run busco
@@ -38,8 +40,9 @@ LINEAGE_DATASET=actinopterygii_odb12.2
 busco \
 --in $ASSEMBLY \
 --lineage_dataset $LINEAGE_DATASET \
+--offline \
 --mode genome \
---out ${INDIVIDUAL}_buscos \
+--out ${INDIVIDUAL}_${ATTEMPT}_buscos \
 --out_path ./ \
 --cpu $SLURM_CPUS_PER_TASK \
 -f \
