@@ -21,9 +21,10 @@ conda activate flye2.9.6
 
 INDIVIDUAL=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ~/code_and_scripts/config_files/stickleback_basecalling_array_config.txt)
 
-# attempt 1 was run with the --nano-hq read input flag
-# attempt 2 was run with the --nano-raw read input flag and the added flag --genome-size 460m
-ATTEMPT=2
+# attempt 1 was run with the --nano-hq read input flag and --iterations 5 flag
+# attempt 2 was run with the --nano-raw read input flag and the --iterations 5 flag and added flag --genome-size 460m
+# attempt 3 was run with the --nano-raw read input flag and no iterations or genome-size flag
+ATTEMPT=3
 READS=~/data/stickleback/assemblies/basecalls/${INDIVIDUAL}_SUP.fastq.gz
 OUTDIR=~/data/stickleback/assemblies/flye/${INDIVIDUAL}_$ATTEMPT
 
@@ -35,8 +36,6 @@ cd $OUTDIR
 # assemble your genome from fastq files (using all pass and fail reads)
 flye \
 --threads $SLURM_CPUS_PER_TASK \
---iterations 5 \
---genome-size 460m \
 -o $OUTDIR \
 --nano-raw $READS
 
