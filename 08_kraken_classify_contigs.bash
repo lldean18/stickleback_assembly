@@ -10,7 +10,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=361g
-#SBATCH --time=8:00:00
+#SBATCH --time=48:00:00
 #SBATCH --output=/gpfs01/home/mbzlld/code_and_scripts/slurm_out_scripts/slurm-%x-%j.out
 
 # setup env
@@ -24,7 +24,8 @@ cd $OUTDIR
 
 DBNAME=/share/deepseq/matt/Ctenella/kraken_core
 
-ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/scad_1_first/assembly.fasta
+#ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/duin_2/assembly.fasta
+ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/scad_2/assembly.fasta
 
 echo "running k2 to classify the contigs in the assembly $ASSEMBLY"
 
