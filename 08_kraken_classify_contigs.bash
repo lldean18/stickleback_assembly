@@ -22,10 +22,11 @@ OUTDIR=/gpfs01/home/mbzlld/data/stickleback/assemblies/filtering_info/kraken2
 mkdir -p $OUTDIR
 cd $OUTDIR
 
-DBNAME=/share/deepseq/matt/Ctenella/kraken_core
+#DBNAME=/share/deepseq/matt/Ctenella/kraken_core
+DBNAME=/gpfs01/home/mbzlld/data/databases/core_nt
 
-#ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/duin_2/assembly.fasta
-ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/scad_2/assembly.fasta
+ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/duin_2/assembly.fasta
+#ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/scad_2/assembly.fasta
 
 echo "running k2 to classify the contigs in the assembly $ASSEMBLY"
 
