@@ -5,7 +5,7 @@
 # script to classify contigs using kraken2
 
 #SBATCH --job-name=kraken_classify
-#SBATCH --partition=defq
+#SBATCH --partition=hmemq
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
@@ -25,8 +25,8 @@ cd $OUTDIR
 #DBNAME=/share/deepseq/matt/Ctenella/kraken_core
 DBNAME=/gpfs01/home/mbzlld/data/databases/core_nt
 
-ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/duin_2/assembly.fasta
-#ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/scad_2/assembly.fasta
+#ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/duin_2/assembly.fasta
+ASSEMBLY=/gpfs01/home/mbzlld/data/stickleback/assemblies/flye/scad_2/assembly.fasta
 
 echo "running k2 to classify the contigs in the assembly $ASSEMBLY"
 
