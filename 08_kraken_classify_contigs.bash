@@ -54,5 +54,8 @@ bracken \
 
 # then use the .breport file in the shiny app here to make the plot: https://fbreitwieser.shinyapps.io/pavian/
 
+# extract the info on classifications for R plotting
+cut -f1-4 $(basename $(dirname ${ASSEMBLY}))_k2_output > $(basename $(dirname ${ASSEMBLY}))_classifications.tsv
+
 
 
